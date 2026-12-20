@@ -191,6 +191,8 @@ local t_r_gap = r_gap .. " " .. t_gap
 local max_h = "monitor_h-" .. t_gap .. "-" .. b_gap
 
 local big_horizontal_window = "1000 " .. max_h
+local xl_horizontal_window = "1500 " .. max_h
+
 local small_window = "750 500"
 
 hl.window_rule({
@@ -205,14 +207,36 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "signal-float",
+    match = {
+        class = "signal",
+    },
+    float = true,
+    min_size = big_horizontal_window,
+    max_size = big_horizontal_window,
+    move = "300 " .. t_gap
+})
+
+hl.window_rule({
+    name = "spotify-float",
+    match = {
+        class = "Spotify",
+    },
+    float = true,
+    min_size = xl_horizontal_window,
+    max_size = xl_horizontal_window,
+    move = "200 " .. t_gap
+})
+
+hl.window_rule({
     name = "spotifast-float",
     match = {
         class = "spotifast",
     },
     float = true,
-    min_size = big_horizontal_window,
-    max_size = big_horizontal_window,
-    move = "250 " .. t_gap
+    min_size = xl_horizontal_window,
+    max_size = xl_horizontal_window,
+    move = "200 " .. t_gap
 })
 
 hl.window_rule({
